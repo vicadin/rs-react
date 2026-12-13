@@ -1,5 +1,7 @@
 export type TemperatureUnit = 'metric' | 'imperial';
 
+export type SavedLocationStatus = 'idle' | 'loading' | 'success' | 'error';
+
 export interface WeatherData {
   temperature: number;
   apparentTemperature: number;
@@ -23,4 +25,19 @@ export interface LocationWeatherResult {
   longitude: number;
   unit: TemperatureUnit;
   weather: WeatherData;
+}
+
+export interface SavedLocation {
+  id: string;
+  name: string;
+  country: string;
+  admin1?: string;
+  latitude: number;
+  longitude: number;
+  unit: TemperatureUnit;
+  weather: WeatherData | null;
+  lastUpdated: string | null;
+  status: SavedLocationStatus;
+  error: string | null;
+  activeRequestId?: number;
 }
