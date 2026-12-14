@@ -25,7 +25,7 @@ function RefreshGlyph({ spinning }: { spinning: boolean }) {
       strokeLinecap="round"
       strokeLinejoin="round"
       aria-hidden="true"
-      className={`h-3.5 w-3.5 ${spinning ? 'animate-spin' : ''}`}
+      className={spinning ? 'wd-icon-sm wd-spin' : 'wd-icon-sm'}
     >
       <path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8" />
       <path d="M21 3v5h-5" />
@@ -43,7 +43,7 @@ function RemoveGlyph() {
       strokeLinecap="round"
       strokeLinejoin="round"
       aria-hidden="true"
-      className="h-3.5 w-3.5"
+      className="wd-icon-sm"
     >
       <path d="M3 6h18" />
       <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6" />
@@ -77,20 +77,20 @@ function SavedCardHeader({
   const subtitle = location.admin1 ? `${location.admin1}, ${location.country}` : location.country;
 
   return (
-    <div className="flex items-start justify-between gap-3">
-      <div className="min-w-0">
-        <h3 className="truncate text-base font-semibold text-slate-900">{location.name}</h3>
-        <p className="mt-0.5 truncate text-xs text-slate-500">
+    <div className="wd-saved-card-header">
+      <div className="wd-saved-card-info">
+        <h3 className="wd-saved-card-title">{location.name}</h3>
+        <p className="wd-saved-card-sub">
           {subtitle} · {location.unit === 'metric' ? 'Metric' : 'Imperial'}
         </p>
       </div>
-      <div className="flex shrink-0 items-center gap-1.5">
+      <div className="wd-saved-card-actions">
         <button
           type="button"
           onClick={onRefresh}
           disabled={isRefreshing}
           aria-label={`Refresh weather for ${location.name}`}
-          className="inline-flex h-8 items-center gap-1.5 rounded-md border border-slate-200 bg-white px-2.5 text-xs font-medium text-slate-700 transition-colors hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-600"
+          className="wd-btn-refresh"
         >
           <RefreshGlyph spinning={isRefreshing} />
           <span>{isRefreshing ? 'Refreshing' : 'Refresh'}</span>
@@ -99,7 +99,7 @@ function SavedCardHeader({
           type="button"
           onClick={onRemove}
           aria-label={`Remove ${location.name}`}
-          className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-slate-200 bg-white text-slate-500 transition-colors hover:border-rose-200 hover:bg-rose-50 hover:text-rose-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rose-600"
+          className="wd-btn-remove"
         >
           <RemoveGlyph />
         </button>
@@ -112,31 +112,31 @@ function SavedCardWeather({ location }: { location: SavedLocation }) {
   const weather = location.weather;
   if (!weather) {
     return (
-      <p className="mt-4 text-xs text-slate-500">
+      <p className="wd-empty-text" style={{ marginTop: '1rem' }}>
         No cached telemetry yet. Trigger Refresh to load live conditions.
       </p>
     );
   }
 
   return (
-    <div className="mt-4 flex items-end justify-between gap-4 border-t border-slate-100 pt-3.5">
-      <div className="flex items-center gap-3">
-        <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 bg-slate-50 text-sky-600">
-          <WeatherIcon code={weather.weatherCode} isDay={weather.isDay} className="h-5 w-5" />
+    <div className="wd-saved-weather-row">
+      <div className="wd-saved-weather-main">
+        <div className="wd-saved-icon-box">
+          <WeatherIcon code={weather.weatherCode} isDay={weather.isDay} className="wd-icon-lg" />
         </div>
         <div>
-          <p className="font-mono text-2xl font-semibold tracking-tight text-slate-900 tabular-nums">
+          <p className="wd-saved-temp wd-mono">
             {weather.temperature}
             {formatTemperatureUnit(location.unit)}
           </p>
-          <p className="text-xs text-slate-500">{weather.conditionLabel}</p>
+          <p className="wd-saved-cond">{weather.conditionLabel}</p>
         </div>
       </div>
-      <div className="text-right font-mono text-xs text-slate-600 tabular-nums">
+      <div className="wd-saved-right wd-mono">
         <p>
           {weather.windSpeed} {formatWindSpeedUnit(location.unit)}
         </p>
-        <p className="mt-0.5 text-slate-500">{weather.humidity}% RH</p>
+        <p className="wd-saved-rh">{weather.humidity}% RH</p>
       </div>
     </div>
   );
@@ -150,10 +150,10 @@ function SavedCardFooter({
   isRefreshing: boolean;
 }) {
   return (
-    <div className="mt-3 flex items-center justify-between gap-2 text-xs text-slate-500">
+    <div className="wd-saved-footer">
       <span>{isRefreshing ? 'Refreshing...' : formatUpdatedLabel(location.lastUpdated)}</span>
       {location.status === 'error' && location.error ? (
-        <span role="alert" className="font-medium text-rose-600">
+        <span role="alert" className="wd-inline-alert">
           {location.error}
         </span>
       ) : null}
@@ -214,7 +214,7 @@ export function SavedLocationCard(props: SavedLocationCardProps) {
   const isRefreshing = location.status === 'loading';
 
   return (
-    <article className="rounded-xl border border-slate-200 bg-white p-4 transition-colors hover:border-slate-300">
+    <article className="wd-saved-card">
       <SavedCardHeader
         location={location}
         isRefreshing={isRefreshing}

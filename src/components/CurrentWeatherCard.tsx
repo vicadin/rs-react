@@ -24,7 +24,7 @@ function BookmarkIcon({ saved }: { saved: boolean }) {
       strokeLinecap="round"
       strokeLinejoin="round"
       aria-hidden="true"
-      className={saved ? 'h-4 w-4 text-sky-600' : 'h-4 w-4'}
+      className={saved ? 'wd-icon-md wd-icon-saved' : 'wd-icon-md'}
     >
       <path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z" />
       {saved ? <path d="m9 10 2 2 4-4" /> : null}
@@ -39,25 +39,19 @@ function CurrentObservationHeader({
   onSave,
 }: Pick<CurrentWeatherCardProps, 'result' | 'isLoading' | 'isSaved' | 'onSave'>) {
   return (
-    <div className="flex items-center justify-between gap-4 border-b border-slate-100 pb-4">
+    <div className="wd-section-header">
       <div>
-        <h2 id="current-weather-heading" className="text-base font-semibold text-slate-900">
+        <h2 id="current-weather-heading" className="wd-section-title">
           Current Observation
         </h2>
-        <p className="mt-0.5 text-xs text-slate-500">
-          Active search result with preserved search units
-        </p>
+        <p className="wd-section-subtitle">Active search result with preserved search units</p>
       </div>
       {result ? (
         <button
           type="button"
           onClick={() => onSave(result)}
           disabled={isLoading}
-          className={`inline-flex h-10 items-center gap-2 rounded-lg px-4 text-xs font-medium transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-600 ${
-            isSaved
-              ? 'border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100'
-              : 'bg-slate-900 text-white hover:bg-slate-800'
-          }`}
+          className={isSaved ? 'wd-save-btn wd-save-btn--saved' : 'wd-save-btn'}
         >
           <BookmarkIcon saved={isSaved} />
           {isSaved ? 'Saved' : 'Save Location'}
@@ -69,17 +63,23 @@ function CurrentObservationHeader({
 
 function CurrentObservationLoading() {
   return (
-    <output aria-live="polite" className="block py-8">
-      <div className="h-5 w-40 animate-pulse rounded bg-slate-200" />
-      <div className="mt-2 h-3.5 w-56 animate-pulse rounded bg-slate-100" />
-      <div className="mt-8 h-14 w-36 animate-pulse rounded bg-slate-200" />
-      <div className="mt-8 grid grid-cols-2 gap-4 border-t border-slate-100 pt-6">
-        <div className="h-12 animate-pulse rounded bg-slate-100" />
-        <div className="h-12 animate-pulse rounded bg-slate-100" />
-        <div className="h-12 animate-pulse rounded bg-slate-100" />
-        <div className="h-12 animate-pulse rounded bg-slate-100" />
+    <output aria-live="polite" className="wd-skeleton">
+      <div className="wd-skeleton-bar" style={{ height: '1.25rem', width: '10rem' }} />
+      <div
+        className="wd-skeleton-bar wd-skeleton-bar--soft"
+        style={{ height: '0.875rem', width: '14rem', marginTop: '0.5rem' }}
+      />
+      <div
+        className="wd-skeleton-bar"
+        style={{ height: '3.5rem', width: '9rem', marginTop: '2rem' }}
+      />
+      <div className="wd-skeleton-grid">
+        <div className="wd-skeleton-bar wd-skeleton-bar--soft" style={{ height: '3rem' }} />
+        <div className="wd-skeleton-bar wd-skeleton-bar--soft" style={{ height: '3rem' }} />
+        <div className="wd-skeleton-bar wd-skeleton-bar--soft" style={{ height: '3rem' }} />
+        <div className="wd-skeleton-bar wd-skeleton-bar--soft" style={{ height: '3rem' }} />
       </div>
-      <p className="sr-only">Loading current weather...</p>
+      <p className="wd-sr-only">Loading current weather...</p>
     </output>
   );
 }
@@ -90,41 +90,35 @@ function CurrentObservationMetrics({ result }: { result: LocationWeatherResult }
   const precipUnit = formatPrecipitationUnit(result.unit);
 
   return (
-    <dl className="mt-8 grid grid-cols-2 gap-x-6 gap-y-5 border-t border-slate-100 pt-6">
+    <dl className="wd-metrics-grid">
       <div>
-        <dt className="text-xs text-slate-500">Feels like</dt>
-        <dd className="mt-1 font-mono text-base font-medium text-slate-900 tabular-nums">
+        <dt className="wd-metric-label">Feels like</dt>
+        <dd className="wd-metric-value wd-mono">
           {result.weather.apparentTemperature}
           {tempUnit}
         </dd>
       </div>
       <div>
-        <dt className="text-xs text-slate-500">Wind speed</dt>
-        <dd className="mt-1 font-mono text-base font-medium text-slate-900 tabular-nums">
+        <dt className="wd-metric-label">Wind speed</dt>
+        <dd className="wd-metric-value wd-mono">
           {result.weather.windSpeed} {windUnit}
         </dd>
       </div>
       <div>
-        <dt className="text-xs text-slate-500">Humidity</dt>
-        <dd className="mt-1 font-mono text-base font-medium text-slate-900 tabular-nums">
-          {result.weather.humidity}%
-        </dd>
+        <dt className="wd-metric-label">Humidity</dt>
+        <dd className="wd-metric-value wd-mono">{result.weather.humidity}%</dd>
       </div>
       <div>
-        <dt className="text-xs text-slate-500">Surface pressure</dt>
-        <dd className="mt-1 font-mono text-base font-medium text-slate-900 tabular-nums">
-          {result.weather.pressure} hPa
-        </dd>
+        <dt className="wd-metric-label">Surface pressure</dt>
+        <dd className="wd-metric-value wd-mono">{result.weather.pressure} hPa</dd>
       </div>
       <div>
-        <dt className="text-xs text-slate-500">Cloud cover</dt>
-        <dd className="mt-1 font-mono text-base font-medium text-slate-900 tabular-nums">
-          {result.weather.cloudCover}%
-        </dd>
+        <dt className="wd-metric-label">Cloud cover</dt>
+        <dd className="wd-metric-value wd-mono">{result.weather.cloudCover}%</dd>
       </div>
       <div>
-        <dt className="text-xs text-slate-500">Precipitation</dt>
-        <dd className="mt-1 font-mono text-base font-medium text-slate-900 tabular-nums">
+        <dt className="wd-metric-label">Precipitation</dt>
+        <dd className="wd-metric-value wd-mono">
           {result.weather.precipitation} {precipUnit}
         </dd>
       </div>
@@ -136,37 +130,35 @@ function CurrentObservationDetails({ result }: { result: LocationWeatherResult }
   const locationLabel = result.admin1 ? `${result.admin1}, ${result.country}` : result.country;
 
   return (
-    <div className="pt-6">
-      <div className="flex items-start justify-between gap-4">
-        <div className="min-w-0">
-          <h3 className="text-2xl font-bold tracking-tight text-slate-900 text-balance">
-            {result.name}
-          </h3>
-          <p className="mt-1 flex flex-wrap items-center gap-1.5 text-xs text-slate-500">
+    <div className="wd-current-body">
+      <div className="wd-current-top">
+        <div>
+          <h3 className="wd-city-title">{result.name}</h3>
+          <p className="wd-city-meta">
             <span>{locationLabel}</span>
             <span aria-hidden="true">·</span>
-            <span className="font-mono tabular-nums">
+            <span className="wd-mono">
               {result.latitude.toFixed(2)}°, {result.longitude.toFixed(2)}°
             </span>
             <span aria-hidden="true">·</span>
             <span>{result.unit === 'metric' ? 'Metric' : 'Imperial'}</span>
           </p>
         </div>
-        <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-slate-50 text-sky-600">
+        <div className="wd-weather-badge">
           <WeatherIcon
             code={result.weather.weatherCode}
             isDay={result.weather.isDay}
-            className="h-6 w-6"
+            className="wd-icon-xl"
           />
         </div>
       </div>
 
-      <div className="mt-6 flex items-baseline gap-3">
-        <span className="font-mono text-5xl font-semibold tracking-tight text-slate-900 tabular-nums">
+      <div className="wd-temp-row">
+        <span className="wd-temp-value wd-mono">
           {result.weather.temperature}
           {formatTemperatureUnit(result.unit)}
         </span>
-        <span className="text-sm font-medium text-slate-600">{result.weather.conditionLabel}</span>
+        <span className="wd-condition-label">{result.weather.conditionLabel}</span>
       </div>
 
       <CurrentObservationMetrics result={result} />
@@ -182,11 +174,7 @@ export function CurrentWeatherCard({
   onSave,
 }: CurrentWeatherCardProps) {
   return (
-    <section
-      id="current-weather"
-      aria-labelledby="current-weather-heading"
-      className="rounded-xl border border-slate-200 bg-white p-6"
-    >
+    <section id="current-weather" aria-labelledby="current-weather-heading" className="wd-card">
       <CurrentObservationHeader
         result={result}
         isLoading={isLoading}
@@ -197,16 +185,16 @@ export function CurrentWeatherCard({
       {isLoading ? <CurrentObservationLoading /> : null}
 
       {!isLoading && error ? (
-        <div role="alert" className="mt-5 rounded-lg border border-rose-200 bg-rose-50/70 p-4">
-          <p className="text-sm font-medium text-rose-800">Unable to load weather</p>
-          <p className="mt-1 text-sm text-rose-700">{error}</p>
+        <div role="alert" className="wd-alert-box">
+          <p className="wd-alert-title">Unable to load weather</p>
+          <p className="wd-alert-text">{error}</p>
         </div>
       ) : null}
 
       {!isLoading && !error && !result ? (
-        <div className="py-10 text-center">
-          <p className="text-sm font-medium text-slate-700">No city selected yet</p>
-          <p className="mt-1 text-xs text-slate-500">
+        <div className="wd-empty-box">
+          <p className="wd-empty-title">No city selected yet</p>
+          <p className="wd-empty-text">
             Search for a city above to inspect live conditions and save it to your monitor list.
           </p>
         </div>

@@ -20,7 +20,7 @@ function WarningIcon() {
       strokeLinecap="round"
       strokeLinejoin="round"
       aria-hidden="true"
-      className="h-5 w-5 text-rose-600"
+      className="wd-icon-lg wd-icon-warn"
     >
       <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z" />
       <path d="M12 9v4" />
@@ -60,26 +60,17 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
     }
 
     return (
-      <section
-        role="alert"
-        className="rounded-xl border border-rose-200 bg-white p-6 text-slate-900"
-      >
-        <div className="flex items-start gap-3">
-          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-rose-200 bg-rose-50">
+      <section role="alert" className="wd-error-card">
+        <div className="wd-error-row">
+          <div className="wd-error-icon-box">
             <WarningIcon />
           </div>
           <div>
-            <h2 className="text-base font-semibold text-slate-900">
-              Something went wrong in the weather panel
-            </h2>
-            <p className="mt-1 text-sm text-slate-600">
+            <h2 className="wd-error-title">Something went wrong in the weather panel</h2>
+            <p className="wd-error-desc">
               {this.state.error?.message || 'An unexpected rendering error occurred.'}
             </p>
-            <button
-              type="button"
-              onClick={this.handleReset}
-              className="mt-4 inline-flex h-9 items-center rounded-lg bg-slate-900 px-4 text-xs font-medium text-white transition-colors hover:bg-slate-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-900"
-            >
+            <button type="button" onClick={this.handleReset} className="wd-retry-btn">
               Try Again
             </button>
           </div>

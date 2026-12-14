@@ -29,7 +29,7 @@ function SearchMagnifierIcon() {
       strokeLinecap="round"
       strokeLinejoin="round"
       aria-hidden="true"
-      className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-slate-400"
+      className="wd-icon-search"
     >
       <circle cx="11" cy="11" r="8" />
       <path d="m21 21-4.3-4.3" />
@@ -39,11 +39,11 @@ function SearchMagnifierIcon() {
 
 function CityInputField({ query, hasError, onQueryChange }: CityInputFieldProps) {
   return (
-    <div className="flex-1">
-      <label htmlFor="city-search-input" className="block text-xs font-medium text-slate-600">
+    <div className="wd-field-grow">
+      <label htmlFor="city-search-input" className="wd-field-label">
         City or region
       </label>
-      <div className="relative mt-1.5">
+      <div className="wd-input-wrap">
         <SearchMagnifierIcon />
         <input
           id="city-search-input"
@@ -53,7 +53,7 @@ function CityInputField({ query, hasError, onQueryChange }: CityInputFieldProps)
           placeholder="Search city (e.g., Tokyo, Reykjavik, Chicago)"
           aria-invalid={hasError ? 'true' : 'false'}
           aria-describedby={hasError ? 'city-search-error' : undefined}
-          className="h-11 w-full rounded-lg border border-slate-200 bg-slate-50/70 pr-3.5 pl-10 text-sm text-slate-900 placeholder:text-slate-400 transition-colors focus:border-sky-600 focus:bg-white focus:outline-none"
+          className="wd-input"
         />
       </div>
     </div>
@@ -63,22 +63,15 @@ function CityInputField({ query, hasError, onQueryChange }: CityInputFieldProps)
 function UnitSelector({ unit, onChange }: UnitSelectorProps) {
   return (
     <div>
-      <span id="unit-selector-label" className="block text-xs font-medium text-slate-600">
+      <span id="unit-selector-label" className="wd-field-label">
         Measurement system
       </span>
-      <fieldset
-        aria-labelledby="unit-selector-label"
-        className="mt-1.5 inline-flex h-11 items-center rounded-lg border border-slate-200 bg-slate-100 p-1"
-      >
+      <fieldset aria-labelledby="unit-selector-label" className="wd-fieldset">
         <button
           type="button"
           onClick={() => onChange('metric')}
           aria-pressed={unit === 'metric'}
-          className={`h-9 rounded-md px-3 text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${
-            unit === 'metric'
-              ? 'bg-white text-slate-900 shadow-xs'
-              : 'text-slate-600 hover:text-slate-900'
-          }`}
+          className={unit === 'metric' ? 'wd-unit-btn wd-unit-btn--active' : 'wd-unit-btn'}
         >
           Metric (°C, km/h)
         </button>
@@ -86,11 +79,7 @@ function UnitSelector({ unit, onChange }: UnitSelectorProps) {
           type="button"
           onClick={() => onChange('imperial')}
           aria-pressed={unit === 'imperial'}
-          className={`h-9 rounded-md px-3 text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${
-            unit === 'imperial'
-              ? 'bg-white text-slate-900 shadow-xs'
-              : 'text-slate-600 hover:text-slate-900'
-          }`}
+          className={unit === 'imperial' ? 'wd-unit-btn wd-unit-btn--active' : 'wd-unit-btn'}
         >
           Imperial (°F, mph)
         </button>
@@ -101,11 +90,7 @@ function UnitSelector({ unit, onChange }: UnitSelectorProps) {
 
 function SearchSubmitButton({ isLoading }: { isLoading: boolean }) {
   return (
-    <button
-      type="submit"
-      disabled={isLoading}
-      className="inline-flex h-11 items-center justify-center rounded-lg bg-sky-600 px-5 text-sm font-medium text-white transition-colors hover:bg-sky-700 disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-600 whitespace-nowrap shrink-0"
-    >
+    <button type="submit" disabled={isLoading} className="wd-submit-btn">
       {isLoading ? 'Searching...' : 'Get Weather'}
     </button>
   );
@@ -117,7 +102,7 @@ function SearchErrorMessage({ message }: { message: string | null }) {
   }
 
   return (
-    <p id="city-search-error" role="alert" className="mt-2.5 text-xs font-medium text-rose-600">
+    <p id="city-search-error" role="alert" className="wd-form-error">
       {message}
     </p>
   );
@@ -148,13 +133,8 @@ export function SearchForm(props: SearchFormProps) {
   };
 
   return (
-    <form
-      onSubmit={handleSubmit}
-      noValidate
-      aria-label="City weather search"
-      className="rounded-xl border border-slate-200 bg-white p-4 sm:p-5"
-    >
-      <div className="flex flex-col gap-3 md:flex-row md:items-end">
+    <form onSubmit={handleSubmit} noValidate aria-label="City weather search" className="wd-card">
+      <div className="wd-search-row">
         <CityInputField
           query={query}
           hasError={Boolean(validationError)}

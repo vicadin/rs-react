@@ -49,7 +49,7 @@ function BrandGlyph() {
       strokeLinecap="round"
       strokeLinejoin="round"
       aria-hidden="true"
-      className="h-5 w-5 text-sky-600"
+      className="wd-icon-lg wd-icon-brand"
     >
       <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z" />
     </svg>
@@ -58,22 +58,18 @@ function BrandGlyph() {
 
 function DashboardHeader({ onTriggerCrash }: { onTriggerCrash: () => void }) {
   return (
-    <header className="border-b border-slate-200 bg-white">
-      <div className="mx-auto flex max-w-[1200px] items-center justify-between gap-4 px-4 py-4 sm:px-6 lg:px-8">
-        <div className="flex items-center gap-2.5">
-          <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 bg-slate-50">
+    <header className="wd-header">
+      <div className="wd-header-inner">
+        <div className="wd-brand">
+          <div className="wd-brand-badge">
             <BrandGlyph />
           </div>
           <div>
-            <h1 className="text-lg font-bold tracking-tight text-slate-900">Weather Dashboard</h1>
-            <p className="text-xs text-slate-500">Open-Meteo live telemetry</p>
+            <h1 className="wd-title">Weather Dashboard</h1>
+            <p className="wd-subtitle">Open-Meteo live telemetry</p>
           </div>
         </div>
-        <button
-          type="button"
-          onClick={onTriggerCrash}
-          className="inline-flex h-9 items-center rounded-lg border border-slate-200 bg-white px-3 text-xs font-medium text-slate-700 transition-colors hover:border-rose-200 hover:bg-rose-50 hover:text-rose-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rose-600 whitespace-nowrap shrink-0"
-        >
+        <button type="button" onClick={onTriggerCrash} className="wd-crash-btn">
           Test Error Boundary
         </button>
       </div>
@@ -205,12 +201,12 @@ export function App({ initialCity = 'London' }: AppProps) {
   };
 
   return (
-    <div className="min-h-screen bg-[#f6f8fa] text-slate-900">
+    <div className="wd-page">
       <DashboardHeader onTriggerCrash={() => setShouldCrash(true)} />
-      <main className="mx-auto max-w-[1200px] space-y-6 px-4 py-6 sm:px-6 lg:px-8">
+      <main className="wd-main">
         <SearchForm initialQuery={initialCity} isLoading={isSearching} onSearch={handleSearch} />
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">
-          <div className="lg:col-span-5">
+        <div className="wd-grid">
+          <div className="wd-col-current">
             <ErrorBoundary key={searchRequest.requestId} onReset={() => setShouldCrash(false)}>
               <CrashProbe shouldCrash={shouldCrash} />
               <CurrentWeatherCard
@@ -222,7 +218,7 @@ export function App({ initialCity = 'London' }: AppProps) {
               />
             </ErrorBoundary>
           </div>
-          <div className="lg:col-span-7">
+          <div className="wd-col-saved">
             <SavedLocationsList
               locations={saved.savedLocations}
               onRemove={saved.removeLocation}

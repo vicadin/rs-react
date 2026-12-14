@@ -11,16 +11,16 @@ interface SavedLocationsListProps {
 
 function SavedLocationsHeader({ count }: { count: number }) {
   return (
-    <div className="flex items-baseline justify-between gap-4 border-b border-slate-100 pb-4">
+    <div className="wd-section-header">
       <div>
-        <h2 id="saved-locations-heading" className="text-base font-semibold text-slate-900">
+        <h2 id="saved-locations-heading" className="wd-section-title">
           Saved Locations
         </h2>
-        <p className="mt-0.5 text-xs text-slate-500">
+        <p className="wd-section-subtitle">
           Each station refreshes independently using its saved measurement system
         </p>
       </div>
-      <span className="font-mono text-xs font-medium text-slate-500 tabular-nums">
+      <span className="wd-count-label wd-mono">
         {count} {count === 1 ? 'city' : 'cities'}
       </span>
     </div>
@@ -31,22 +31,18 @@ export function SavedLocationsList(props: SavedLocationsListProps) {
   const { locations, onRemove, onRefreshStart, onRefreshSuccess, onRefreshError } = props;
 
   return (
-    <section
-      id="saved-locations"
-      aria-labelledby="saved-locations-heading"
-      className="rounded-xl border border-slate-200 bg-white p-6"
-    >
+    <section id="saved-locations" aria-labelledby="saved-locations-heading" className="wd-card">
       <SavedLocationsHeader count={locations.length} />
 
       {locations.length === 0 ? (
-        <div className="py-10 text-center">
-          <p className="text-sm font-medium text-slate-700">No saved locations yet</p>
-          <p className="mt-1 text-xs text-slate-500">
+        <div className="wd-empty-box">
+          <p className="wd-empty-title">No saved locations yet</p>
+          <p className="wd-empty-text">
             Save a searched city from Current Observation to monitor conditions across reloads.
           </p>
         </div>
       ) : (
-        <ul className="mt-5 grid grid-cols-1 gap-4">
+        <ul className="wd-saved-list">
           {locations.map((location) => (
             <li key={location.id}>
               <SavedLocationCard

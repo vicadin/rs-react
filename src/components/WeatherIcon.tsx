@@ -72,7 +72,7 @@ function renderIconPaths(category: WeatherCategory) {
   }
 }
 
-export function WeatherIcon({ code, isDay, className = 'h-5 w-5' }: WeatherIconProps) {
+export function WeatherIcon({ code, isDay, className = 'wd-icon-lg' }: WeatherIconProps) {
   const category = getWeatherCategory(code, isDay);
 
   return (
