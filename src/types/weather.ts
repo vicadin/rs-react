@@ -41,3 +41,9 @@ export interface SavedLocation {
   error: string | null;
   activeRequestId?: number;
 }
+
+export interface SearchRequest {
+  query: string;
+  unit: TemperatureUnit;
+  requestId: number;
+}
