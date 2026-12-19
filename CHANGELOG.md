@@ -1,1 +1,24 @@
 # Decision log — Character Catalog (Task 2)
+
+## 2026-12-19 — Install React Router & record architectural decisions
+
+- **Did:** Created working branch `routing_vicadin` from `routing` (GitHub: `vicadin`) and installed `react-router`.
+- **Options considered:**
+  - Decision 1 (Router): React Router vs TanStack Router.
+  - Decision 2 (React Router mode): Declarative mode (`<BrowserRouter>` / `<Routes>`) vs Data mode (`createBrowserRouter` + `<RouterProvider>`).
+  - Decision 3 (URL schema): Query-only (`/?page=2&search=rick&details=1`) vs path-only (`/:page/:id`) vs hybrid (`/characters?page=1&search=rick` and `/characters/:id?page=1&search=rick`).
+  - Decision 4 (E2E strategy): Single spec vs feature-grouped specs; inline assertions vs full Page Objects; mocked network (`page.route()`) vs live API.
+- **Decision & justification:** Delegated by user ("нет. ты исполнитель"). Selected:
+  1. **React Router** (`react-router`) — optimal for _this_ assignment because:
+     - **Lower setup complexity:** a single unified package with plain `RouteObject[]` configuration — no route-tree codegen, extra Vite plugin, or schema library required for just 4 routes (`/`, `/characters`, `/characters/:id`, `/about`, `*`).
+     - **Direct alignment with task requirements:** nested layout and master-detail views map directly to `<Outlet />`, and dynamic `:id` params + `useSearchParams` cover pagination, search, and detail state without extra abstractions.
+     - **Straightforward testing:** `createMemoryRouter` makes Vitest + React Testing Library integration tests fast, isolated, and readable without extra router-mocking harnesses.
+     - **Ecosystem & future flexibility:** widely documented standard that pairs cleanly with either Redux Toolkit/Zustand or TanStack Query in later modules.
+     - _Trade-off acknowledged:_ search params (`?page=`, `?search=`) are validated manually via pure helpers (`catalogParams.ts`), whereas TanStack Router provides stronger compile-time typed search params out of the box (more beneficial in larger, multi-route apps).
+  2. **Data mode** (`createBrowserRouter` + `<RouterProvider>`) for clear route configuration and `createMemoryRouter` unit testability.
+  3. **Hybrid URL schema** (`/characters?page=1&search=...` and `/characters/:id?page=1&search=...`) so `?page=1` is always present, details use a dynamic route parameter via `<Outlet />`, pagination/search survive open/close/reload, and unknown nested paths hit `404`.
+  4. **Feature-grouped Playwright specs with `page.route()` API mocking** (`catalog`, `details`, `search`, `routing`) and a small helper for repeatable headless tests against the built preview app.
+- **Concepts explained:** How router selection shapes data/query tooling; trade-offs between React Router and TanStack Router (setup overhead vs compile-time search-param typing); query/path/hybrid URL schemas; deterministic E2E network interception.
+- **Verification:** `npm run build` (`tsc --noEmit && vite build`) + Husky pre-commit (`oxlint` + `oxfmt --check .`).
+- **Commit:** `chore: install react-router and record architectural decisions`
+- **TODO:** update `index.html` metadata/fonts and add `src/styles/tokens.css` + `src/styles/base.css`.
