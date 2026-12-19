@@ -22,3 +22,13 @@
 - **Verification:** `npm run build` (`tsc --noEmit && vite build`) + Husky pre-commit (`oxlint` + `oxfmt --check .`).
 - **Commit:** `chore: install react-router and record architectural decisions`
 - **TODO:** update `index.html` metadata/fonts and add `src/styles/tokens.css` + `src/styles/base.css`.
+
+## 2026-12-19 — Metadata, fonts, design tokens & base CSS
+
+- **Did:** Updated `index.html` with meta description and Google Fonts. Added `src/styles/tokens.css` and `src/styles/base.css` (reset, typography).
+- **Options considered:** Installing a CSS framework/component library vs modular semantic CSS custom properties.
+- **Decision & justification:** Modular CSS avoids unnecessary dependencies and aligns with the assignment's no-component-library rule.
+- **Concepts explained:** CSS custom properties as design tokens, keyboard focus rings, and tabular numerals for numeric alignment.
+- **Verification:** `npm run build` (`tsc --noEmit && vite build`) + Husky pre-commit (`oxlint` + `oxfmt --check .`).
+- **Commit:** `style: add metadata, fonts, design tokens, and base styles`
+- **TODO:** add `src/types/character.ts` and `src/api/rickAndMorty.ts`.
