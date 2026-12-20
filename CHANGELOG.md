@@ -76,3 +76,11 @@
 - **Decision & justification:** Small focused helpers keep every function under the 50-line lint rule, and `requestKey` derivation avoids `react(set-state-in-effect)` cascading renders.
 - **Concepts explained:** Custom fetch hook with `AbortController`, URL as single source of truth, `<Navigate replace />` normalization, and split master-detail rendering through `<Outlet />`.
 - **TODO:** Step 9 — add `src/pages/CharacterDetailPage.tsx`
+
+## 2026-12-20 CharacterDetailPage
+
+- **Did:** Added `src/pages/CharacterDetailPage.tsx`, split into `useCharacterDetail`, `DetailHeader`, `DetailFacts`, `DetailContent`, `CharacterDetailBody`, and `CharacterDetailPage` (each under 50 lines). Displays loading indicator while fetching, preserves `?page=&search=` in the `Close` link, handles invalid and nonexistent character IDs gracefully, supports retry on server errors, and provides portrait image error fallback.
+- **Options considered:** Conditional modal inside `CatalogPage` vs nested route rendered through `<Outlet />`; storing image error flag as boolean vs tracking `failedImageId`.
+- **Decision & justification:** Nested route matches the assignment's master-detail `<Outlet />` requirement; tracking `failedImageId` avoids resetting state inside `useEffect` when switching between characters.
+- **Concepts explained:** Reading dynamic route param `:id` via `useParams`, preserving query params across `<Link>` open/close transitions, and keying error flags by entity ID.
+- **TODO:** wire `src/router/routes.tsx`, `src/App.tsx`, and `src/main.tsx`.
