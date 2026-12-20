@@ -84,3 +84,11 @@
 - **Decision & justification:** Nested route matches the assignment's master-detail `<Outlet />` requirement; tracking `failedImageId` avoids resetting state inside `useEffect` when switching between characters.
 - **Concepts explained:** Reading dynamic route param `:id` via `useParams`, preserving query params across `<Link>` open/close transitions, and keying error flags by entity ID.
 - **TODO:** wire `src/router/routes.tsx`, `src/App.tsx`, and `src/main.tsx`.
+
+## 2026-12-20 — Wire React Router Data mode routes & entry point
+
+- **Did:** Added `src/router/routes.tsx` with `appRoutes: RouteObject[]` (`/` redirecting to `/characters?page=1`, `/characters` with nested `:id` child route, `/about`, and `*` catch-all `NotFoundPage`), updated `src/App.tsx` to render `<RouterProvider router={router} />` with `createBrowserRouter(appRoutes)`, and imported modular stylesheets in `src/main.tsx`.
+- **Options considered:** Wrapping `App` in `<BrowserRouter>` (Declarative mode) vs `createBrowserRouter` + `<RouterProvider>` (Data mode).
+- **Decision & justification:** Kept `appRoutes` as a plain exported `RouteObject[]` so production (`createBrowserRouter`) and unit tests (`createMemoryRouter`) share the exact same route definition.
+- **Concepts explained:** Sharing route objects between browser and memory routers, nesting master-detail routes under `/characters`, and ensuring over-nested unknown paths fall through to `*` (`404`).
+- **TODO:** add unit tests for URL helpers and API client
