@@ -42,3 +42,13 @@
 - **Verification:** `npm run build` (`tsc --noEmit && vite build`) + Husky pre-commit (`oxlint` + `oxfmt --check .`).
 - **Commit:** `feat: add character types and Rick and Morty API client`
 - **TODO:** add URL query and pagination utilities (`src/utils/catalogParams.ts`).
+
+## 2026-12-20 — Step 4: URL query & pagination utilities
+
+- **Did:** Created `src/utils/catalogParams.ts` with `DEFAULT_PAGE`, `parsePageParam`, `buildCatalogSearch`, `parseCatalogParams`, `parseCharacterId`, and `getPaginationRange`.
+- **Options considered:** Parsing URL params inline inside page components vs pure helper functions.
+- **Decision & justification:** Pure helpers guarantee canonical `?page=1` normalization, strict positive-integer validation (rejecting `0`, negative numbers, and non-numeric IDs), and simple unit testing.
+- **Concepts explained:** Keeping the URL as the single source of truth via canonical query serialization and computing compact pagination ranges with ellipses.
+- **Verification:** `npm run build` (`tsc --noEmit && vite build`), `npm run lint` (`oxlint`), `npm run format` (`oxfmt --check .`).
+- **Commit:** `feat: add URL query and pagination utilities` (separate log commit: `docs: log step 4 URL utilities in CHANGELOG`).
+- **TODO:** add shared `AppLayout`, `LoadingIndicator`, `StateMessage`, and `src/styles/layout.css`.
