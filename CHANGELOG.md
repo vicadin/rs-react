@@ -60,3 +60,11 @@
 - **Decision & justification:** Dedicated modules keep route configuration readable and ensure unknown routes never render regular catalog content.
 - **Concepts explained:** Using a catch-all `*` route for unmatched paths and navigating back via React Router `<Link>`.
 - **TODO:** add `CharacterCard`, `SearchForm`, `Pagination`, and `src/styles/catalog.css`.
+
+## 2026-12-20 — CharacterCard, SearchForm & Pagination components
+
+- **Did:** Added `src/components/CharacterCard.tsx` (unboxed metadata, image error fallback), `src/components/SearchForm.tsx` (semantic `<search>` landmark, submit and clear controls, key-based state reset), `src/components/Pagination.tsx` (split into `PageButtonList` and `Pagination` to keep functions under 50 lines), and `src/styles/catalog.css`.
+- **Options considered:** `<form role="search">` and `useEffect`-driven input sync vs semantic `<search>` and keying `SearchForm` by URL query value.
+- **Decision & justification:** Used semantic `<search>` to satisfy `jsx-a11y(prefer-tag-over-role)` and keyed `SearchForm` in parent to avoid `react(set-state-in-effect)` and cascading renders.
+- **Concepts explained:** Semantic landmarks, key-based React state reset, `aria-current="page"`, and graceful image fallbacks.
+- **TODO:** add `src/pages/CatalogPage.tsx`.
