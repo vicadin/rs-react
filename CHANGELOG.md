@@ -68,3 +68,11 @@
 - **Decision & justification:** Used semantic `<search>` to satisfy `jsx-a11y(prefer-tag-over-role)` and keyed `SearchForm` in parent to avoid `react(set-state-in-effect)` and cascading renders.
 - **Concepts explained:** Semantic landmarks, key-based React state reset, `aria-current="page"`, and graceful image fallbacks.
 - **TODO:** add `src/pages/CatalogPage.tsx`.
+
+## 2026-12-20 — CatalogPage
+
+- **Did:** Added `src/pages/CatalogPage.tsx`, split into `useCharactersQuery`, `CatalogHeader`, `CatalogResults`, and `CatalogPage` (each under 50 lines). Drives fetches strictly from URL params (`?page=&search=`), normalizes missing/invalid `?page=` via `<Navigate replace />`, cancels stale requests with `AbortController`, derives loading state from `requestKey`, resets pagination to page `1` on search changes, and renders `<Outlet />` beside the list for details.
+- **Options considered:** Single monolithic page component vs extracting `useCharactersQuery` and `CatalogResults`; calling `setState({ status: 'loading' })` in `useEffect` vs deriving loading state via `requestKey`.
+- **Decision & justification:** Small focused helpers keep every function under the 50-line lint rule, and `requestKey` derivation avoids `react(set-state-in-effect)` cascading renders.
+- **Concepts explained:** Custom fetch hook with `AbortController`, URL as single source of truth, `<Navigate replace />` normalization, and split master-detail rendering through `<Outlet />`.
+- **TODO:** Step 9 — add `src/pages/CharacterDetailPage.tsx`
