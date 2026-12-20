@@ -100,3 +100,11 @@
 - **Decision & justification:** Spied on `globalThis.fetch` so the real URL construction, error mapping, and response parsing inside `rickAndMorty.ts` are tested directly with zero real network calls.
 - **Concepts explained:** Pure-function unit testing and deterministic network stubbing via `vi.spyOn(globalThis, 'fetch')`.
 - **TODO:** replace starter smoke test `src/App.test.tsx` with full routing/pagination/search/detail/About/404 integration tests and check coverage thresholds.
+
+## 2026-12-21 — Integration tests for routing, pagination, search & details
+
+- **Did:** Replaced the starter smoke test in `src/App.test.tsx` with 13 Vitest + React Testing Library integration tests using `createMemoryRouter(appRoutes)` and mocked `globalThis.fetch`. Covered `/` redirect, missing `?page=` normalization, pagination, search and clear flow, empty/error retry flows, master-detail open/close/loading, invalid/nonexistent IDs, image fallbacks, `AboutPage` (`vicadin` + RS School link), and `404` catch-all routes.
+- **Options considered:** Testing components in isolation vs end-to-end integration tests with `createMemoryRouter`.
+- **Decision & justification:** `createMemoryRouter` tests real route transitions, `<Outlet />` composition, and URL synchronization together without touching the network.
+- **Concepts explained:** Using `createMemoryRouter` for Data-mode route tests and asserting user-visible behavior via Testing Library queries.
+- **TODO:** configure Playwright (`playwright.config.ts`) and add E2E specs under `e2e/`.
