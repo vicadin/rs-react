@@ -10,7 +10,9 @@ import { useMemo } from 'react';
 import { createBrowserRouter, RouterProvider } from 'react-router';
 import { appRoutes } from './router/routes.tsx';
 
+const routerBasename = import.meta.env.BASE_URL.replace(/\/+$/u, '') || '/';
+
 export function App() {
-  const router = useMemo(() => createBrowserRouter(appRoutes), []);
+  const router = useMemo(() => createBrowserRouter(appRoutes, { basename: routerBasename }), []);
   return <RouterProvider router={router} />;
 }
