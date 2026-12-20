@@ -32,3 +32,13 @@
 - **Verification:** `npm run build` (`tsc --noEmit && vite build`) + Husky pre-commit (`oxlint` + `oxfmt --check .`).
 - **Commit:** `style: add metadata, fonts, design tokens, and base styles`
 - **TODO:** add `src/types/character.ts` and `src/api/rickAndMorty.ts`.
+
+## 2026-12-20 — Character types & Rick and Morty API client
+
+- **Did:** Added strict domain types (`src/types/character.ts`) and fetch client (`src/api/rickAndMorty.ts`) with `fetchCharacters`, `fetchCharacterById`, `ApiError`, `isAbortError`, `AbortSignal` support, and mapping list `404` responses to `null`.
+- **Options considered:** TypeScript `enum` vs string literal union types.
+- **Decision & justification:** Used string literal unions (`erasableSyntaxOnly: true` in `tsconfig.json`) and explicit `import type` (`verbatimModuleSyntax: true`).
+- **Concepts explained:** Race-condition cancellation with `AbortController` and distinguishing empty search results (`404` on `/character`) from server/network errors.
+- **Verification:** `npm run build` (`tsc --noEmit && vite build`) + Husky pre-commit (`oxlint` + `oxfmt --check .`).
+- **Commit:** `feat: add character types and Rick and Morty API client`
+- **TODO:** add URL query and pagination utilities (`src/utils/catalogParams.ts`).
