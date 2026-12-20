@@ -116,3 +116,10 @@
 - **Decision & justification:** Mocked API routes keep E2E specs fast, repeatable, and resilient to external rate limits or downtime while still exercising the built SPA end-to-end.
 - **Concepts explained:** Running Playwright against the production preview server (`webServer`) instead of the dev server and intercepting HTTP requests via `page.route()`.
 - **TODO:** add E2E specs (`e2e/catalog.spec.ts`, `e2e/details.spec.ts`, `e2e/search.spec.ts`, `e2e/routing.spec.ts`) and run `npm run e2e`.
+
+## 2026-12-21 Playwright E2E specs for all core user journeys
+
+- **Did:** Added feature-grouped E2E specs under `e2e/`: `catalog.spec.ts` (pagination, URL sync, reload), `details.spec.ts` (open, loading indicator, reload, close preserving query params), `search.spec.ts` (search resetting to page 1, URL sync, reload restore, clear search with `{ name: 'Search', exact: true }`), and `routing.spec.ts` (About page with `vicadin` + RS School link, unknown route `404`, back to catalog).
+- **Options considered:** One combined spec file vs separate feature specs.
+- **Decision & justification:** Grouped specs by user journey so failures are isolated and easier to maintain as more tasks build on the app.
+- **Concepts explained:** Using strict accessible locators (`exact: true` to distinguish `Search` from `Clear search`) and asserting both URL state and visible UI behavior.
