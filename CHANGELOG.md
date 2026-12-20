@@ -52,3 +52,11 @@
 - **Decision & justification:** Used a shared layout route so navigation persists across route changes and active link highlighting works cleanly via `NavLink` (`aria-current="page"`).
 - **Concepts explained:** Layout routes with `<Outlet />`, accessible live regions (`role="status"` / `role="alert"`), and keeping all navigation inside React Router APIs.
 - **TODO:** add `src/pages/AboutPage.tsx`, `src/pages/NotFoundPage.tsx`, and `src/styles/pages.css`.
+
+## 2026-12-20 — About & 404 pages
+
+- **Did:** Added `src/pages/AboutPage.tsx` (split into `AboutAuthorList` and `AboutPage` to stay under the 50-line function limit, with author `vicadin` and RS School React course link), `src/pages/NotFoundPage.tsx` (`404` page with link back to `/characters?page=1`), and `src/styles/pages.css`.
+- **Options considered:** Inline fallback elements vs dedicated page modules.
+- **Decision & justification:** Dedicated modules keep route configuration readable and ensure unknown routes never render regular catalog content.
+- **Concepts explained:** Using a catch-all `*` route for unmatched paths and navigating back via React Router `<Link>`.
+- **TODO:** add `CharacterCard`, `SearchForm`, `Pagination`, and `src/styles/catalog.css`.
