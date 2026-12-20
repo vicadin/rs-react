@@ -15,6 +15,11 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { App } from './App.tsx';
+import './styles/tokens.css';
+import './styles/base.css';
+import './styles/layout.css';
+import './styles/catalog.css';
+import './styles/pages.css';
 
 const rootElement = document.querySelector('#root');
 if (!rootElement) {
