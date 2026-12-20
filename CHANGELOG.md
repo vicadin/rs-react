@@ -123,3 +123,11 @@
 - **Options considered:** One combined spec file vs separate feature specs.
 - **Decision & justification:** Grouped specs by user journey so failures are isolated and easier to maintain as more tasks build on the app.
 - **Concepts explained:** Using strict accessible locators (`exact: true` to distinguish `Search` from `Clear search`) and asserting both URL state and visible UI behavior.
+
+## 2026-12-21 — Configure router `basename` from Vite `BASE_URL` for subpath deploy
+
+- **Did:** Updated `src/App.tsx` to pass `{ basename: routerBasename }` derived from `import.meta.env.BASE_URL.replace(/\/+$/u, '') || '/'` into `createBrowserRouter(appRoutes, { basename: routerBasename })`. Removed the redundant `.github/workflows/deploy.yml` so the repository relies solely on the starter "Deploy course modules to Pages" workflow (which builds with `--base="${BASE_PATH%/}/$MODULE/"` and publishes to `https://vicadin.github.io/rs-react/routing/` with `site/404.html`).
+- **Options considered:** Hardcoding `basename="/rs-react/routing"` vs deriving it from `import.meta.env.BASE_URL`; keeping a custom `deploy.yml` vs using the starter course deployment workflow.
+- **Decision & justification:** Deriving `basename` from `import.meta.env.BASE_URL` keeps local development, Vitest, and Playwright working at `/`, while subpath GitHub Pages builds (`--base=/rs-react/routing/`) automatically match `/rs-react/routing/...` instead of falling through to the `404` catch-all route. Removing the extra `deploy.yml` prevents conflicting deployments to `github-pages`.
+- **Concepts explained:** How Vite exposes `--base` via `import.meta.env.BASE_URL`, why React Router needs a matching `basename` when hosted under a repository subpath, and why stripping a trailing slash handles both `/rs-react/routing` and `/rs-react/routing/` cleanly.
+- **TODO:** Push to `routing_vicadin` so the course workflow deploys to `https://vicadin.github.io/rs-react/routing/`, verify redirect to `/rs-react/routing/characters?page=1` plus reloads on `/characters/1?page=1`, `/about`, and an unknown route under `/rs-react/routing/`, then open the final Pull Request targeting `routing`.
