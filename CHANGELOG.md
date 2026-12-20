@@ -19,8 +19,6 @@
   3. **Hybrid URL schema** (`/characters?page=1&search=...` and `/characters/:id?page=1&search=...`) so `?page=1` is always present, details use a dynamic route parameter via `<Outlet />`, pagination/search survive open/close/reload, and unknown nested paths hit `404`.
   4. **Feature-grouped Playwright specs with `page.route()` API mocking** (`catalog`, `details`, `search`, `routing`) and a small helper for repeatable headless tests against the built preview app.
 - **Concepts explained:** How router selection shapes data/query tooling; trade-offs between React Router and TanStack Router (setup overhead vs compile-time search-param typing); query/path/hybrid URL schemas; deterministic E2E network interception.
-- **Verification:** `npm run build` (`tsc --noEmit && vite build`) + Husky pre-commit (`oxlint` + `oxfmt --check .`).
-- **Commit:** `chore: install react-router and record architectural decisions`
 - **TODO:** update `index.html` metadata/fonts and add `src/styles/tokens.css` + `src/styles/base.css`.
 
 ## 2026-12-19 — Metadata, fonts, design tokens & base CSS
@@ -29,8 +27,6 @@
 - **Options considered:** Installing a CSS framework/component library vs modular semantic CSS custom properties.
 - **Decision & justification:** Modular CSS avoids unnecessary dependencies and aligns with the assignment's no-component-library rule.
 - **Concepts explained:** CSS custom properties as design tokens, keyboard focus rings, and tabular numerals for numeric alignment.
-- **Verification:** `npm run build` (`tsc --noEmit && vite build`) + Husky pre-commit (`oxlint` + `oxfmt --check .`).
-- **Commit:** `style: add metadata, fonts, design tokens, and base styles`
 - **TODO:** add `src/types/character.ts` and `src/api/rickAndMorty.ts`.
 
 ## 2026-12-20 — Character types & Rick and Morty API client
@@ -39,8 +35,6 @@
 - **Options considered:** TypeScript `enum` vs string literal union types.
 - **Decision & justification:** Used string literal unions (`erasableSyntaxOnly: true` in `tsconfig.json`) and explicit `import type` (`verbatimModuleSyntax: true`).
 - **Concepts explained:** Race-condition cancellation with `AbortController` and distinguishing empty search results (`404` on `/character`) from server/network errors.
-- **Verification:** `npm run build` (`tsc --noEmit && vite build`) + Husky pre-commit (`oxlint` + `oxfmt --check .`).
-- **Commit:** `feat: add character types and Rick and Morty API client`
 - **TODO:** add URL query and pagination utilities (`src/utils/catalogParams.ts`).
 
 ## 2026-12-20 — Step 4: URL query & pagination utilities
@@ -49,6 +43,12 @@
 - **Options considered:** Parsing URL params inline inside page components vs pure helper functions.
 - **Decision & justification:** Pure helpers guarantee canonical `?page=1` normalization, strict positive-integer validation (rejecting `0`, negative numbers, and non-numeric IDs), and simple unit testing.
 - **Concepts explained:** Keeping the URL as the single source of truth via canonical query serialization and computing compact pagination ranges with ellipses.
-- **Verification:** `npm run build` (`tsc --noEmit && vite build`), `npm run lint` (`oxlint`), `npm run format` (`oxfmt --check .`).
-- **Commit:** `feat: add URL query and pagination utilities` (separate log commit: `docs: log step 4 URL utilities in CHANGELOG`).
 - **TODO:** add shared `AppLayout`, `LoadingIndicator`, `StateMessage`, and `src/styles/layout.css`.
+
+## 2026-12-20 — Shared AppLayout & UI state components
+
+- **Did:** Added `src/components/LoadingIndicator.tsx`, `src/components/StateMessage.tsx`, `src/components/AppLayout.tsx` (3-zone header with `Link`/`NavLink`, `<Outlet />`, footer), and `src/styles/layout.css`.
+- **Options considered:** Repeating header/footer per page vs a single layout route rendering child routes via `<Outlet />`.
+- **Decision & justification:** Used a shared layout route so navigation persists across route changes and active link highlighting works cleanly via `NavLink` (`aria-current="page"`).
+- **Concepts explained:** Layout routes with `<Outlet />`, accessible live regions (`role="status"` / `role="alert"`), and keeping all navigation inside React Router APIs.
+- **TODO:** add `src/pages/AboutPage.tsx`, `src/pages/NotFoundPage.tsx`, and `src/styles/pages.css`.
