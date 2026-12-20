@@ -108,3 +108,11 @@
 - **Decision & justification:** `createMemoryRouter` tests real route transitions, `<Outlet />` composition, and URL synchronization together without touching the network.
 - **Concepts explained:** Using `createMemoryRouter` for Data-mode route tests and asserting user-visible behavior via Testing Library queries.
 - **TODO:** configure Playwright (`playwright.config.ts`) and add E2E specs under `e2e/`.
+
+## 2026-12-21 — API mock helper
+
+- **Did:** Added `e2e/helpers/mockApi.ts` (split into `fulfillJson`, `handleDetailRoute`, `handleListRoute`, and `mockRickAndMortyApi` under 50 lines each).
+- **Options considered:** Live Rick and Morty API in E2E tests vs deterministic `page.route()` mocking.
+- **Decision & justification:** Mocked API routes keep E2E specs fast, repeatable, and resilient to external rate limits or downtime while still exercising the built SPA end-to-end.
+- **Concepts explained:** Running Playwright against the production preview server (`webServer`) instead of the dev server and intercepting HTTP requests via `page.route()`.
+- **TODO:** add E2E specs (`e2e/catalog.spec.ts`, `e2e/details.spec.ts`, `e2e/search.spec.ts`, `e2e/routing.spec.ts`) and run `npm run e2e`.
