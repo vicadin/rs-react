@@ -92,3 +92,11 @@
 - **Decision & justification:** Kept `appRoutes` as a plain exported `RouteObject[]` so production (`createBrowserRouter`) and unit tests (`createMemoryRouter`) share the exact same route definition.
 - **Concepts explained:** Sharing route objects between browser and memory routers, nesting master-detail routes under `/characters`, and ensuring over-nested unknown paths fall through to `*` (`404`).
 - **TODO:** add unit tests for URL helpers and API client
+
+## 2026-12-20 — Unit tests for URL helpers & API client
+
+- **Did:** Added `src/utils/catalogParams.test.ts` (5 tests covering page parsing, canonical normalization, search query serialization, character ID validation, and pagination ellipsis ranges) and `src/api/rickAndMorty.test.ts` (5 tests covering list fetch with search, `404`→`null`, server errors, single-character fetch/errors, and abort detection) with mocked `globalThis.fetch`.
+- **Options considered:** Mocking API module functions vs spying on `globalThis.fetch`.
+- **Decision & justification:** Spied on `globalThis.fetch` so the real URL construction, error mapping, and response parsing inside `rickAndMorty.ts` are tested directly with zero real network calls.
+- **Concepts explained:** Pure-function unit testing and deterministic network stubbing via `vi.spyOn(globalThis, 'fetch')`.
+- **TODO:** replace starter smoke test `src/App.test.tsx` with full routing/pagination/search/detail/About/404 integration tests and check coverage thresholds.
