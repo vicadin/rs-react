@@ -31,3 +31,11 @@
 - **Decision & justification:** Used string literal unions to comply with `erasableSyntaxOnly: true` in `tsconfig.json` and explicit `import type` (`verbatimModuleSyntax: true`).
 - **Concepts explained:** Modeling normalized cart state (`Record<number, number>`) separately from derived display lines (`CartLine`).
 - **TODO:** Add deterministic local product catalog and bundled studio images.
+
+## 2026-12-27 — Local product catalog & bundled images
+
+- **Did:** Added deterministic local catalog (`src/data/products.json`) with 6 products and mapped static ES imports for studio photographs (`src/data/productImages.ts`, `src/assets/images/*`).
+- **Options considered:** External FakeStore API vs local deterministic `products.json`.
+- **Decision & justification:** Used local JSON with Vite-bundled ES imports so images never break offline, builds remain self-contained, and unit/E2E tests stay deterministic.
+- **Concepts explained:** Static ES imports allow Vite to fingerprint and emit assets into `dist/assets/` cleanly across dev, preview, and static hosting.
+- **TODO:** Implement Zustand stores (`useProductsStore`, `useCartStore`) and derived cart selectors.
