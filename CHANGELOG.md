@@ -23,3 +23,11 @@
 - **Decision & justification:** Plain semantic CSS keeps the starter dependency footprint minimal, obeys the no-component-library rule, and cleanly separates visual theme variables from React state.
 - **Concepts explained:** Using `data-theme` CSS custom properties for light/dark parity, `tabular-nums` for aligned prices/quantities, accessible focus outlines, and `prefers-reduced-motion` support.
 - **TODO:** Add `ThemeContext` provider (`src/context/ThemeContext.tsx`) that toggles `data-theme` inside `useEffect`.
+
+## 2026-12-27 — Shop domain types
+
+- **Did:** Added shared TypeScript types in `src/types/shop.ts` (`ProductCategory`, `FilterCategory`, `AppView`, `Theme`, `LoadStatus`, `Product`, `CartItemsMap`, `CartLine`).
+- **Options considered:** TypeScript `enum` vs string literal union types.
+- **Decision & justification:** Used string literal unions to comply with `erasableSyntaxOnly: true` in `tsconfig.json` and explicit `import type` (`verbatimModuleSyntax: true`).
+- **Concepts explained:** Modeling normalized cart state (`Record<number, number>`) separately from derived display lines (`CartLine`).
+- **TODO:** Add deterministic local product catalog and bundled studio images.
