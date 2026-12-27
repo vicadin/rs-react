@@ -39,3 +39,11 @@
 - **Decision & justification:** Used local JSON with Vite-bundled ES imports so images never break offline, builds remain self-contained, and unit/E2E tests stay deterministic.
 - **Concepts explained:** Static ES imports allow Vite to fingerprint and emit assets into `dist/assets/` cleanly across dev, preview, and static hosting.
 - **TODO:** Implement Zustand stores (`useProductsStore`, `useCartStore`) and derived cart selectors.
+
+## 2026-12-27 — Zustand stores & derived cart selectors
+
+- **Did:** Added isolated `src/store/useProductsStore.ts` (catalog + category filter), `src/store/useCartStore.ts` (immutable `addItem`, `removeItem`, `updateQuantity`, `clearCart`), pure derived selectors in `src/store/cartSelectors.ts`, and unit tests (`src/store/useProductsStore.test.ts`, `src/store/useCartStore.test.ts`).
+- **Options considered:** Single combined store vs separate stores; storing precomputed totals in state vs deriving them via selectors; mutating state directly vs shallow-copied immutable updates.
+- **Decision & justification:** Kept products isolated for easy Task 4 migration to TanStack Query, stored only `productId -> quantity` to avoid stale totals, and returned unchanged state references on no-ops to prevent extra re-renders.
+- **Concepts explained:** Immutable updates, referential equality in Zustand subscriptions, input guards for invalid IDs/decimals/`NaN`, and pure derived selectors.
+- **TODO:** Add `ThemeContext` provider (`src/context/ThemeContext.tsx`) with `useEffect` attribute sync.
