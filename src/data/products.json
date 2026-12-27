@@ -1,0 +1,56 @@
+[
+  {
+    "id": 1,
+    "title": "Ceramic Pour-Over Dripper",
+    "category": "Kitchen",
+    "price": 48,
+    "description": "Ribbed stoneware cone engineered for even heat retention and clean morning extraction.",
+    "imageKey": "ceramic-dripper",
+    "material": "Matte stoneware"
+  },
+  {
+    "id": 2,
+    "title": "Brushed Steel Desk Lamp",
+    "category": "Lighting",
+    "price": 129,
+    "description": "Sculptural arched task lamp casting warm diffused light across compact workspaces.",
+    "imageKey": "desk-lamp",
+    "material": "Brushed 304 steel"
+  },
+  {
+    "id": 3,
+    "title": "Heavyweight Linen Tote",
+    "category": "Carry",
+    "price": 64,
+    "description": "Structured everyday carryall woven from dense washed linen with reinforced base.",
+    "imageKey": "linen-tote",
+    "material": "Belgian flax linen"
+  },
+  {
+    "id": 4,
+    "title": "Walnut Monitor Stand",
+    "category": "Desk",
+    "price": 145,
+    "description": "Solid American walnut riser on matte steel brackets for cleaner desk ergonomics.",
+    "imageKey": "walnut-stand",
+    "material": "Walnut & steel"
+  },
+  {
+    "id": 5,
+    "title": "Matte Insulated Tumbler",
+    "category": "Drinkware",
+    "price": 36,
+    "description": "Double-wall vacuum vessel finished in tactile slate powder coat for daily commutes.",
+    "imageKey": "matte-tumbler",
+    "material": "Insulated steel"
+  },
+  {
+    "id": 6,
+    "title": "Merino Knit Throw",
+    "category": "Home",
+    "price": 98,
+    "description": "Basket-woven merino blanket offering breathable warmth with crisp draped weight.",
+    "imageKey": "merino-throw",
+    "material": "100% merino wool"
+  }
+]
