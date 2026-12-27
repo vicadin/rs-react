@@ -1,1 +1,17 @@
 # Decision log — Mini-shop (Task 3)
+
+## 2026-12-27 — Inspect repository & record architectural decisions
+
+- **Did:** Inspected the starter repository (`package.json`, `tsconfig.json`, `vite.config.ts`, `.oxlintrc.json`, `.oxfmtrc.json`, `playwright.config.ts`, `vitest.setup.ts`), verified base branch `state-management`, and created the working branch `state-management_stepwise` (rename to `state-management_<github-account>` before pushing). Recorded all four mandatory decision points prior to implementation.
+- **Options considered:**
+  - Decision 1 (State library): Redux Toolkit (→ RTK Query in Task 4) vs Zustand (→ TanStack Query in Task 4).
+  - Decision 2 (Store structure): Separate stores (`useProductsStore`, `useCartStore`) vs single combined store with slices; normalized `Record<number, number>` (`productId -> quantity`) + pure derived selectors vs snapshot cart items.
+  - Decision 3 (Context vs. store): Application theme in React Context API vs putting theme in the store; cart/products in dedicated store vs Context.
+  - Decision 4 (E2E scope & structure): 4 core journeys only vs core + remove/reload/empty state; single `shop.spec.ts` vs feature-grouped specs; inline accessible locators vs Page Objects.
+- **Decision & justification:**
+  1. **Zustand** — selected by the user (without custom written phrasing yet; trade-off acknowledged: lower boilerplate and built-in selective subscriptions without `<Provider>`, paired with TanStack Query in Task 4, whereas RTK enforces stricter slice/reducer conventions and includes Immer and RTK Query).
+  2. **Separate stores + normalized cart map + pure derived selectors** (delegated by user: "выбери оптимальную структуру и опиши это решение в логах") — `useProductsStore` stays isolated for effortless Task 4 migration to TanStack Query, only `useCartStore` persists to `localStorage`, storing only `productId -> quantity` prevents stale prices/totals, and pure selector functions enable narrow subscriptions.
+  3. **Theme in Context API, products & cart in Zustand** (confirmed by user) — theme changes rarely and applies globally (`document.documentElement.dataset.theme` updated inside `useEffect`), while cart changes frequently and benefits from selective subscriptions.
+  4. **Core + extras, feature-grouped specs, inline accessible locators** (delegated by user: "сделай как оптимальнее") — `e2e/cart.spec.ts`, `e2e/navigation.spec.ts`, `e2e/theme.spec.ts` covering add, quantity change, remove, empty cart, navigation persistence, reload persistence, and theme switching using accessible selectors (`getByRole`, `getByLabel`, `getByText`).
+- **Concepts explained:** How state library choice shapes Task 4 server-state tooling; normalized state vs duplicated snapshots; why Context lacks native selective subscriptions; how accessible E2E locators avoid brittle selectors.
+- **TODO:** Project setup verification (`zustand`, TypeScript, Oxlint, Oxfmt, Husky).
