@@ -1,0 +1,96 @@
+:root {
+  color-scheme: light;
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+
+  --bg-canvas: #f7f7f5;
+  --bg-surface: #ffffff;
+  --bg-subtle: #efefec;
+  --bg-header: rgba(247, 247, 245, 0.9);
+  --bg-backdrop: rgba(15, 17, 21, 0.42);
+
+  --text-primary: #141619;
+  --text-secondary: #4e545c;
+  --text-muted: #666d76;
+
+  --border-subtle: #e2e2dd;
+  --border-strong: #c8c9c2;
+
+  --accent: #1d3b5c;
+  --accent-hover: #162e48;
+  --accent-text: #ffffff;
+
+  --danger: #9f2d2d;
+  --danger-bg: #fdf1f1;
+
+  --shadow-card-hover: 0 10px 28px rgba(20, 22, 25, 0.07);
+  --shadow-drawer: -12px 0 36px rgba(15, 17, 21, 0.14);
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  --bg-canvas: #101214;
+  --bg-surface: #181b1f;
+  --bg-subtle: #22262c;
+  --bg-header: rgba(16, 18, 20, 0.9);
+  --bg-backdrop: rgba(0, 0, 0, 0.64);
+
+  --text-primary: #f1f2f0;
+  --text-secondary: #c0c4ca;
+  --text-muted: #989fa8;
+
+  --border-subtle: #2b3038;
+  --border-strong: #3f4651;
+
+  --accent: #82aee0;
+  --accent-hover: #9bc0eb;
+  --accent-text: #0e1722;
+
+  --danger: #f08a8a;
+  --danger-bg: #2a191a;
+
+  --shadow-card-hover: 0 10px 28px rgba(0, 0, 0, 0.34);
+  --shadow-drawer: -12px 0 40px rgba(0, 0, 0, 0.48);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-family: var(--font-sans);
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  transition:
+    background-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    color 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+button,
+input,
+select {
+  font-family: inherit;
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
