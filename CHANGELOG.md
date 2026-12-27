@@ -15,3 +15,11 @@
   4. **Core + extras, feature-grouped specs, inline accessible locators** (delegated by user: "сделай как оптимальнее") — `e2e/cart.spec.ts`, `e2e/navigation.spec.ts`, `e2e/theme.spec.ts` covering add, quantity change, remove, empty cart, navigation persistence, reload persistence, and theme switching using accessible selectors (`getByRole`, `getByLabel`, `getByText`).
 - **Concepts explained:** How state library choice shapes Task 4 server-state tooling; normalized state vs duplicated snapshots; why Context lacks native selective subscriptions; how accessible E2E locators avoid brittle selectors.
 - **TODO:** Project setup verification (`zustand`, TypeScript, Oxlint, Oxfmt, Husky).
+
+## 2026-12-27 — Metadata, fonts, dual-theme tokens & layout CSS
+
+- **Did:** Updated `index.html` with Mini-Shop metadata and Google Fonts (`Fraunces`, `Plus Jakarta Sans`, `IBM Plex Mono`). Imported global stylesheet in `src/main.tsx` and added dual-theme design tokens (`:root` and `:root[data-theme='dark']`), resets, focus rings, and responsive layout styles in `src/index.css`.
+- **Options considered:** Installing Tailwind CSS or a component library vs plain semantic CSS with custom properties.
+- **Decision & justification:** Plain semantic CSS keeps the starter dependency footprint minimal, obeys the no-component-library rule, and cleanly separates visual theme variables from React state.
+- **Concepts explained:** Using `data-theme` CSS custom properties for light/dark parity, `tabular-nums` for aligned prices/quantities, accessible focus outlines, and `prefers-reduced-motion` support.
+- **TODO:** Add `ThemeContext` provider (`src/context/ThemeContext.tsx`) that toggles `data-theme` inside `useEffect`.
