@@ -63,3 +63,11 @@
 - **Decision & justification:** Used narrow selectors (`selectItemQuantity(state.items, product.id)` and `selectCartTotalQuantity(state.items)`) together with `React.memo` on `ProductCard` so changing one item's quantity does not re-render unrelated product cards.
 - **Concepts explained:** Selective subscriptions in Zustand, avoiding prop drilling, semantic HTML (`<fieldset>` instead of `role="group"`), accessible button labels, and graceful image error fallbacks.
 - **TODO:** Add `CartFlyout`, `CartPage`, `AboutPage`, and wire everything in `src/App.tsx`.
+
+## 2026-12-28 — CartFlyout, CartPage & App navigation
+
+- **Did:** Added `src/components/CartFlyout.tsx` (semantic `<dialog open>` slide-over summary showing distinct items, total quantity, total price, quantity steppers, item removal, clear cart, and Escape/backdrop close), `src/components/CartPage.tsx` (full cart view with sticky order summary and empty state), and wired `ThemeProvider`, `Header`, Catalog/Cart view switching, and `CartFlyout` in `src/App.tsx`. Removed the extra `AboutPage` to keep only the required views (`Catalog` and `Cart`).
+- **Options considered:** Adding an informational `About` page vs keeping strictly `Catalog` and `Cart` views with a persistent `CartFlyout`.
+- **Decision & justification:** Keeping only `Catalog` and `Cart` matches the assignment scope cleanly without extra pages; cart persistence across navigation is still verified between `Catalog` and `Cart` as well as via `CartFlyout`.
+- **Concepts explained:** Using semantic `<dialog open>` instead of `<aside role="dialog">`, handling `Escape` cleanly via `useEffect` listener cleanup, and deriving totals on demand from `useCartStore` + `useProductsStore`.
+- **TODO:** Add `localStorage` persistence with safe payload sanitization to `useCartStore` and persistence tests.
