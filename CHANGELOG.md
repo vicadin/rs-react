@@ -71,3 +71,11 @@
 - **Decision & justification:** Keeping only `Catalog` and `Cart` matches the assignment scope cleanly without extra pages; cart persistence across navigation is still verified between `Catalog` and `Cart` as well as via `CartFlyout`.
 - **Concepts explained:** Using semantic `<dialog open>` instead of `<aside role="dialog">`, handling `Escape` cleanly via `useEffect` listener cleanup, and deriving totals on demand from `useCartStore` + `useProductsStore`.
 - **TODO:** Add `localStorage` persistence with safe payload sanitization to `useCartStore` and persistence tests.
+
+## 2026-12-28 — Cart persistence in localStorage
+
+- **Did:** Wrapped `useCartStore` with Zustand `persist` middleware (`mini-shop-cart`), added `createSafeStorage` for restricted/quota storage errors, implemented `sanitizeCartItems` to discard invalid IDs/quantities during `merge`, and expanded `src/store/useCartStore.test.ts` with persistence, sanitization, and corrupted-JSON rehydration tests.
+- **Options considered:** Manual `useEffect` subscription syncing `localStorage` vs Zustand's built-in `persist` middleware with `partialize` and custom `merge`.
+- **Decision & justification:** `persist` middleware keeps persistence inside the store layer (no synchronization bugs in components), persists only `items` via `partialize` (never actions or catalog data), and safely ignores malformed stored JSON.
+- **Concepts explained:** Hydrating and validating untrusted client storage (`localStorage`), keeping storage writes out of React render paths, and testing `useCartStore.persist.rehydrate()` deterministically.
+- **TODO:** Add `ThemeContext` and Mini-Shop UI integration unit tests and verify coverage thresholds.
