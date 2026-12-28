@@ -79,3 +79,12 @@
 - **Decision & justification:** `persist` middleware keeps persistence inside the store layer (no synchronization bugs in components), persists only `items` via `partialize` (never actions or catalog data), and safely ignores malformed stored JSON.
 - **Concepts explained:** Hydrating and validating untrusted client storage (`localStorage`), keeping storage writes out of React render paths, and testing `useCartStore.persist.rehydrate()` deterministically.
 - **TODO:** Add `ThemeContext` and Mini-Shop UI integration unit tests and verify coverage thresholds.
+
+## 2026-12-28 — ThemeContext & Mini-Shop UI unit tests with coverage
+
+- **Did:** Added `src/context/ThemeContext.test.tsx` (default light theme, toggle/explicit set, restoring saved theme, ignoring invalid storage values, throwing outside `ThemeProvider`) and `src/App.test.tsx` (catalog rendering, category filtering, add/quantity/remove/clear flows, CartFlyout sync and Escape close, navigation persistence between Catalog and Cart, empty states, and theme toggle). Verified coverage with `vitest run --coverage`.
+- **Options considered:** Snapshot tests vs observable behavior tests using React Testing Library and `userEvent`.
+- **Decision & justification:** Tested real user interactions with accessible queries (`getByRole`, `within`) so tests stay resilient to markup refactoring and directly verify accessibility labels.
+- **Concepts explained:** Isolating tests with `localStorage.clear()` and store resets in `beforeEach`, silencing expected `console.error` output in the missing-provider boundary test, and enforcing coverage thresholds via `vitest` V8 provider.
+- **Coverage:** 4/4 test files passed (20/20 tests) — Statements **94.20%** (≥80%), Branches **93.00%** (≥50%), Functions **90.80%** (≥50%), Lines **93.54%** (≥80%).
+- **TODO:** Add feature-grouped Playwright E2E specs (`e2e/cart.spec.ts`, `e2e/navigation.spec.ts`, `e2e/theme.spec.ts`) and run them against the built preview server.
