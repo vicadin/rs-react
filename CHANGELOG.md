@@ -47,3 +47,11 @@
 - **Decision & justification:** Kept products isolated for easy Task 4 migration to TanStack Query, stored only `productId -> quantity` to avoid stale totals, and returned unchanged state references on no-ops to prevent extra re-renders.
 - **Concepts explained:** Immutable updates, referential equality in Zustand subscriptions, input guards for invalid IDs/decimals/`NaN`, and pure derived selectors.
 - **TODO:** Add `ThemeContext` provider (`src/context/ThemeContext.tsx`) with `useEffect` attribute sync.
+
+## 2026-12-28 — ThemeContext provider with useEffect attribute sync
+
+- **Did:** Added `src/context/ThemeContext.tsx` exporting `ThemeProvider`, `useTheme`, and `THEME_STORAGE_KEY`. Initializes theme safely from `localStorage` (defaulting to `'light'`), toggles between `'light'` and `'dark'`, persists changes, and updates `document.documentElement.dataset.theme` solely inside `useEffect`.
+- **Options considered:** Storing theme inside Zustand alongside cart state vs isolating theme in React Context API.
+- **Decision & justification:** Kept theme exclusively in React Context API per assignment requirement and architectural boundary: theme changes rarely and affects the entire app, while keeping it separate from the store preserves clear separation of concerns.
+- **Concepts explained:** Memoizing context value with `useMemo` and callbacks with `useCallback`, throwing a clear error when `useTheme` is called outside `ThemeProvider`, and confining direct DOM attribute updates strictly to `useEffect`.
+- **TODO:** Build `Header`, `ProductCard`, and `ProductList` components.
