@@ -55,3 +55,11 @@
 - **Decision & justification:** Kept theme exclusively in React Context API per assignment requirement and architectural boundary: theme changes rarely and affects the entire app, while keeping it separate from the store preserves clear separation of concerns.
 - **Concepts explained:** Memoizing context value with `useMemo` and callbacks with `useCallback`, throwing a clear error when `useTheme` is called outside `ThemeProvider`, and confining direct DOM attribute updates strictly to `useEffect`.
 - **TODO:** Build `Header`, `ProductCard`, and `ProductList` components.
+
+## 2026-12-28 — Header, ProductCard & ProductList components
+
+- **Did:** Added `src/components/Header.tsx` (navigation links, Context-based theme toggle button, and cart trigger subscribed only to total quantity), `src/components/ProductCard.tsx` (memoized card with per-product selective subscription, image fallback, and add/stepper controls), and `src/components/ProductList.tsx` (hero heading, semantic `<fieldset>` category filters, and responsive product grid).
+- **Options considered:** Passing cart props down from `App` vs subscribing inside each component with Zustand selectors; leaving `ProductCard` unmemoized vs wrapping in `React.memo`.
+- **Decision & justification:** Used narrow selectors (`selectItemQuantity(state.items, product.id)` and `selectCartTotalQuantity(state.items)`) together with `React.memo` on `ProductCard` so changing one item's quantity does not re-render unrelated product cards.
+- **Concepts explained:** Selective subscriptions in Zustand, avoiding prop drilling, semantic HTML (`<fieldset>` instead of `role="group"`), accessible button labels, and graceful image error fallbacks.
+- **TODO:** Add `CartFlyout`, `CartPage`, `AboutPage`, and wire everything in `src/App.tsx`.
