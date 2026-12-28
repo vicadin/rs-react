@@ -2,7 +2,7 @@ export type ProductCategory = 'Kitchen' | 'Lighting' | 'Carry' | 'Desk' | 'Drink
 
 export type FilterCategory = 'All' | ProductCategory;
 
-export type AppView = 'catalog' | 'about' | 'cart';
+export type AppView = 'catalog' | 'cart';
 
 export type Theme = 'light' | 'dark';
 

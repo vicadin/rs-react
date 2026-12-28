@@ -11,7 +11,6 @@ export interface HeaderProps {
 
 const navItems: ReadonlyArray<{ view: AppView; label: string }> = [
   { view: 'catalog', label: 'Catalog' },
-  { view: 'about', label: 'About' },
   { view: 'cart', label: 'Cart' },
 ];
 
