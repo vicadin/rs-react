@@ -88,3 +88,12 @@
 - **Concepts explained:** Isolating tests with `localStorage.clear()` and store resets in `beforeEach`, silencing expected `console.error` output in the missing-provider boundary test, and enforcing coverage thresholds via `vitest` V8 provider.
 - **Coverage:** 4/4 test files passed (20/20 tests) — Statements **94.20%** (≥80%), Branches **93.00%** (≥50%), Functions **90.80%** (≥50%), Lines **93.54%** (≥80%).
 - **TODO:** Add feature-grouped Playwright E2E specs (`e2e/cart.spec.ts`, `e2e/navigation.spec.ts`, `e2e/theme.spec.ts`) and run them against the built preview server.
+
+## 2026-12-28 — Feature-grouped Playwright E2E specs
+
+- **Did:** Added `e2e/cart.spec.ts` (empty cart state, add item, change quantity, remove item, reload persistence), `e2e/navigation.spec.ts` (cart persists across Catalog and Cart views), and `e2e/theme.spec.ts` (light/dark toggle and reload persistence). Built the production bundle and executed all four journeys headlessly in Chromium against `vite preview --port 4173` with zero page errors.
+- **Options considered:** Single combined spec file vs feature-grouped specs; Page Object helpers vs inline accessible locators.
+- **Decision & justification:** Feature-grouped specs keep failures isolated and readable, while inline accessible locators (`getByRole`, `exact: true` where labels overlap, `getByTestId` for numeric summaries) avoid premature abstraction.
+- **Concepts explained:** Testing the production preview build rather than only the dev server, clearing `localStorage` before each test for deterministic isolation, and resolving strict-mode Playwright locator collisions with `exact: true`.
+- **Verification:** `oxfmt e2e/` clean; `oxlint` 0 errors (11 warnings); `vite build` succeeded (317ms); 4/4 headless Chromium journeys passed via `/ms-playwright/chromium_headless_shell-1247` (since Playwright 1.63 defaults to revision 1243; `playwright.config.ts` left untouched).
+- **TODO:** Add `README.md` with the Context-vs-Zustand rationale and run final verification checks.
