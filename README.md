@@ -12,6 +12,13 @@ A pre-configured starter for **Task 3** of the RS School React course (AI era). 
   `CLAUDE.md`).
 - 📝 **Your decision log:** [`CHANGELOG.md`](./CHANGELOG.md) — **mandatory** (missing = -90 points).
 
+## Context API vs. Zustand Rationale
+
+1. **Why the theme is managed with Context API:** The theme (`light` / `dark`) is a global visual preference that affects the entire document and changes infrequently. Keeping it in `ThemeContext` (`src/context/ThemeContext.tsx`) separates UI preferences from commerce state, and `ThemeProvider` updates `document.documentElement.dataset.theme` solely inside `useEffect`.
+2. **Why the cart is managed by Zustand:** Cart items, quantities, and totals change frequently across the catalog, header, flyout drawer, and full cart page. Storing only a normalized `productId -> quantity` map in `useCartStore` (`src/store/useCartStore.ts`) with `localStorage` persistence and deriving totals through pure selectors (`src/store/cartSelectors.ts`) ensures a single source of truth without duplicated prices or stale totals.
+3. **What selective subscriptions mean:** Instead of subscribing to the entire store object, each component selects only the exact slice it needs — for example, `ProductCard` subscribes only to `selectItemQuantity(state.items, product.id)` and stable action references. When one product's quantity changes, unrelated cards do not re-render.
+4. **Why Context is less suitable for frequently changing state like the cart:** React Context does not provide native selective subscriptions — whenever a provider's value changes, all consumers of that context can re-render. For a frequently updated cart shared across many components, that causes unnecessary rendering work across the UI tree.
+
 ## How to use this repo
 
 1. **Create your own repository from the `rs-react-setup` template:** on GitHub, click **Use this template →
